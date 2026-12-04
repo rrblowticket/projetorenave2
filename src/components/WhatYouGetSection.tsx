@@ -1,4 +1,4 @@
-import { Check, Zap } from "lucide-react";
+import { ArrowRight, Check, Zap } from "lucide-react";
 import ImagePlaceholder from "./ImagePlaceholder";
 import composition from "@/assets/06_Composicao_Final.webp.asset.json";
 
@@ -30,128 +30,66 @@ const items = [
 ];
 
 const WhatYouGetSection = () => {
-  return (
-    <section
-      className="py-[40px] md:py-[70px] px-5 md:px-[60px]"
-      style={{ backgroundColor: "hsl(var(--lp-light))" }}
-    >
-      <div className="w-full max-w-[680px] mx-auto text-center">
-        <h2
-          className="text-[30px] md:text-[40px] leading-[1.05] mb-5 md:mb-6"
-          style={{
-            fontFamily: "Montserrat, Inter, Lato, system-ui, sans-serif",
-            fontWeight: 800,
-            color: "hsl(var(--lp-green-deep))",
-          }}
-        >
-          TUDO O QUE VOCÊ VAI <span style={{ color: "hsl(var(--lp-title-accent))" }}>RECEBER</span>
-        </h2>
+  const scrollToOffer = () => {
+    document.getElementById("oferta")?.scrollIntoView({ behavior: "smooth" });
+  };
 
-        <div
-          className="inline-flex items-center gap-2 rounded-full px-5 h-[38px] md:h-[42px] mb-6 md:mb-7"
-          style={{ backgroundColor: "hsl(var(--lp-lime))" }}
-        >
-          <Zap
-            className="w-[18px] h-[18px] md:w-[20px] md:h-[20px] flex-shrink-0"
-            style={{ color: "hsl(var(--lp-black))" }}
-            fill="currentColor"
-            aria-hidden="true"
-          />
-          <span
-            className="text-[15px] md:text-[18px] font-extrabold"
-            style={{
-              fontFamily: "Montserrat, Inter, Lato, system-ui, sans-serif",
-              color: "hsl(var(--lp-black))",
-            }}
-          >
-            MATERIAL DIGITAL
-          </span>
+  return (
+    <section className="bg-[hsl(var(--lp-ivory))] px-5 py-12 sm:py-16">
+      <div className="mx-auto max-w-4xl text-center">
+        <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#a8e820] px-4 py-1.5 text-[11px] font-black uppercase tracking-[0.08em] text-[#102a3a] sm:text-[12px]">
+          <Zap className="h-3.5 w-3.5 shrink-0" fill="currentColor" aria-hidden="true" />
+          <span>Material digital em PDF</span>
         </div>
 
-        <div
-          className="rounded-[22px] p-5 md:p-7 mb-6 md:mb-8"
-          style={{
-            backgroundColor: "hsl(var(--lp-green-pale))",
-            border: "1px solid hsl(var(--lp-white) / 0.15)",
-            boxShadow: "0 12px 30px hsl(var(--lp-black) / 0.22)",
-          }}
-        >
-          <h3
-            className="text-[22px] md:text-[28px] leading-[1.1] mb-5 md:mb-6"
-            style={{
-              fontFamily: "Montserrat, Inter, Lato, system-ui, sans-serif",
-              fontWeight: 800,
-              color: "hsl(var(--lp-white))",
-            }}
-          >
+        <h2 className="text-[28px] font-black leading-[1.08] tracking-[-0.03em] text-[hsl(var(--lp-ink))] sm:text-[40px]">
+          Tudo o que você vai <span className="text-[hsl(var(--lp-teal))]">receber</span>
+        </h2>
+
+        <div className="mt-7 rounded-3xl border border-white/10 bg-[#163d5b] p-6 text-white shadow-[0_20px_50px_rgba(15,49,73,0.22)] sm:p-10">
+          <h3 className="text-[21px] font-black leading-[1.2] text-white sm:text-[26px]">
             RENAVE na Prática: manual integral em PDF
           </h3>
 
-          <div className="mb-6 md:mb-7 flex items-center justify-center">
-            <ImagePlaceholder src={composition.url} label="Composição do manual RENAVE na Prática e dos quatro bônus" dark className="w-full max-w-[420px] aspect-square" />
+          <div className="my-6 flex justify-center">
+            <ImagePlaceholder
+              src={composition.url}
+              label="Composição do manual RENAVE na Prática e dos quatro bônus"
+              dark
+              loading="lazy"
+              width={1254}
+              height={1254}
+              className="mx-auto aspect-square w-full max-w-[380px]"
+            />
           </div>
 
-          <div className="text-left space-y-3 md:space-y-4">
-            {items.map((item, index) => (
-              <div key={index} className="flex items-start gap-3">
+          <ul className="grid grid-cols-1 gap-x-6 gap-y-3 text-left md:grid-cols-2">
+            {items.map((item) => (
+              <li key={item} className="flex items-start gap-2.5">
                 <Check
-                  className="w-[20px] h-[20px] md:w-[22px] md:h-[22px] flex-shrink-0 mt-0.5"
-                  style={{ color: "hsl(var(--lp-lime))" }}
+                  className="mt-1 h-4 w-4 shrink-0 text-[#a8e820]"
                   strokeWidth={3}
+                  aria-hidden="true"
                 />
-                <span
-                  className="text-[16px] md:text-[20px] leading-[1.45]"
-                  style={{
-                    fontFamily: "Montserrat, Inter, Lato, system-ui, sans-serif",
-                    fontWeight: 500,
-                    color: "hsl(var(--lp-white) / 0.95)",
-                  }}
-                >
+                <span className="text-[14px] font-medium leading-[1.5] text-white/90 sm:text-[15px]">
                   {item}
                 </span>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
 
-          <p
-            className="text-[20px] md:text-[24px] font-extrabold mt-6 md:mt-7"
-            style={{
-              fontFamily: "Montserrat, Inter, Lato, system-ui, sans-serif",
-              color: "hsl(var(--lp-lime))",
-            }}
-          >
-            APRENDA E CONSULTE POR SITUAÇÃO
+          <p className="mt-7 text-[15px] font-black uppercase tracking-[0.06em] text-[#dff56d] sm:text-[18px]">
+            Aprenda em sequência e consulte por situação
           </p>
 
-          <button
-            className="group w-full mt-6 md:mt-7 inline-flex items-center justify-center gap-3 transition-all duration-300 hover:scale-105 px-8 h-[55px] md:h-[62px]"
-            style={{
-              backgroundColor: "hsl(var(--lp-lime))",
-              borderRadius: "50px",
-              fontFamily: "Montserrat, Inter, Lato, system-ui, sans-serif",
-              fontWeight: 700,
-              color: "hsl(var(--lp-black))",
-              letterSpacing: "0.5px",
-              boxShadow: "0 4px 0 hsl(var(--lp-lime-shadow)), 0 8px 25px hsl(0 0% 0% / 0.3)",
-            }}
-            onClick={() =>
-              document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" })
-            }
-          >
-            <span className="text-[16px] md:text-[21px]">
-              QUERO CONHECER OS PLANOS
-            </span>
-            <span className="text-[18px] md:text-[24px]">→</span>
-          </button>
+          <div className="mt-5 flex justify-center">
+            <button type="button" onClick={scrollToOffer} className="lp-cta-btn w-full sm:w-auto">
+              <span>QUERO APROVEITAR</span>
+              <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
+            </button>
+          </div>
 
-          <p
-            className="text-[14px] md:text-[17px] mt-4"
-            style={{
-              fontFamily: "Montserrat, Inter, Lato, system-ui, sans-serif",
-              fontWeight: 500,
-              color: "hsl(var(--lp-white) / 0.8)",
-            }}
-          >
+          <p className="mt-4 text-[13px] font-medium text-white/75 sm:text-[14px]">
             Você recebe o acesso após a confirmação do pagamento, por WhatsApp e e-mail.
           </p>
         </div>

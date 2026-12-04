@@ -2,52 +2,37 @@ import seloGarantia from "@/assets/selo-garantia-15-dias.avif";
 
 const GuaranteeSection = () => {
   return (
-    <section
-      className="py-[40px] md:py-[60px] px-5 md:px-[60px]"
-      style={{ backgroundColor: 'hsl(var(--lp-blue))' }}
-    >
-      <div className="w-full max-w-4xl mx-auto space-y-[40px]">
-        <div className="flex flex-col md:flex-row items-center gap-6 md:gap-10">
-          <div className="flex-shrink-0">
+    <section className="bg-[hsl(var(--lp-ivory))] px-5 py-12 sm:py-16">
+      <div className="mx-auto max-w-4xl">
+        <div className="flex flex-col items-center gap-6 rounded-3xl border border-[#163d5b] bg-[#0f3149] p-6 text-white shadow-[0_18px_40px_rgba(15,49,73,0.18)] md:flex-row md:gap-10 md:p-10">
+          <div className="shrink-0">
             <img
               src={seloGarantia}
-              alt="Selo de garantia de satisfação"
-              className="w-[180px] h-[180px] md:w-[220px] md:h-[220px] object-contain"
+              alt="Selo de garantia de 15 dias"
+              width={200}
+              height={200}
+              className="h-[160px] w-[160px] object-contain sm:h-[200px] sm:w-[200px]"
               loading="lazy"
             />
           </div>
 
           <div className="text-center md:text-left">
-            <h2
-              className="text-[24px] md:text-[32px] leading-[1.2] mb-3"
-              style={{
-                fontFamily: 'Montserrat, Inter, Lato, system-ui, sans-serif',
-                fontWeight: 700,
-                color: 'hsl(var(--lp-white))',
-              }}
-            >
-              Garantia de{" "}
-              <span style={{ color: 'hsl(var(--lp-nude))' }}>15 dias</span>
+            <h2 className="text-[24px] font-black leading-[1.15] text-white sm:text-[32px]">
+              Garantia de <span className="text-[#dff56d]">15 dias</span>
             </h2>
-            <p
-              className="text-[16px] md:text-[20px] uppercase tracking-wide mb-3"
-              style={{
-                fontFamily: 'Montserrat, Inter, Lato, system-ui, sans-serif',
-                fontWeight: 700,
-                color: 'hsl(var(--lp-nude))',
-              }}
-            >
-              VOCÊ TEM 15 DIAS PARA AVALIAR O MATERIAL
+            <p className="mt-2 text-[13px] font-extrabold uppercase tracking-[0.08em] text-[#dff56d] sm:text-[15px]">
+              Você tem 15 dias para avaliar o material
             </p>
-            <p
-              className="text-[17px] md:text-[21px] leading-[1.6]"
-              style={{
-                fontFamily: 'Montserrat, Inter, Lato, system-ui, sans-serif',
-                fontWeight: 400,
-                color: 'hsl(var(--lp-white) / 0.92)',
-              }}
-            >
-              Você terá <strong>15 dias para acessar e avaliar o manual e os quatro bônus</strong>. Se decidir não continuar, <strong>solicite o reembolso dentro desse prazo e devolveremos o valor pago</strong>. Não é necessário comprovar que o material não funcionou para solicitar a devolução.
+            <p className="mt-3 text-[15px] leading-[1.65] text-white/90 sm:text-[17px]">
+              Você terá{" "}
+              <strong className="text-white">
+                15 dias para acessar e avaliar o manual e os quatro bônus
+              </strong>
+              . Se decidir não continuar,{" "}
+              <strong className="text-white">
+                solicite o reembolso dentro desse prazo e devolveremos o valor pago
+              </strong>
+              . Não é necessário comprovar que o material não funcionou para solicitar a devolução.
             </p>
           </div>
         </div>

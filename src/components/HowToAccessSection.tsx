@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import cartAsset from "@/assets/step-cart.png.asset.json";
 import cardAsset from "@/assets/step-card.png.asset.json";
 import folderAsset from "@/assets/step-folder.png.asset.json";
@@ -6,8 +6,7 @@ import folderAsset from "@/assets/step-folder.png.asset.json";
 type Step = {
   number: string;
   icon: string;
-  title: string;
-  description?: string;
+  description: string;
   extra?: string;
   bullets?: string[];
 };
@@ -16,13 +15,11 @@ const steps: Step[] = [
   {
     number: "Passo 1",
     icon: cartAsset.url,
-    title: "",
     description: "Escolha o plano e finalize sua compra.",
   },
   {
     number: "Passo 2",
     icon: cardAsset.url,
-    title: "",
     description: "Receba o acesso pelo WhatsApp e e-mail.",
     extra: "O material é liberado após a confirmação do pagamento.",
     bullets: ["Celular", "Tablet", "Computador"],
@@ -30,7 +27,6 @@ const steps: Step[] = [
   {
     number: "Passo 3",
     icon: folderAsset.url,
-    title: "",
     description: "Baixe e consulte o material.",
     extra: "Você poderá:",
     bullets: [
@@ -42,100 +38,60 @@ const steps: Step[] = [
 ];
 
 const HowToAccessSection = () => {
+  const scrollToOffer = () => {
+    document.getElementById("oferta")?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
-    <section className="w-full py-[60px] md:py-[80px] px-4 bg-white">
-      <div className="w-full max-w-6xl mx-auto">
-        <div className="text-center mb-[32px] md:mb-[48px]">
-          <h2
-            className="text-[26px] md:text-[40px] leading-[1.1]"
-            style={{
-              fontFamily: "Montserrat, Inter, Lato, system-ui, sans-serif",
-              fontWeight: 900,
-              color: "hsl(var(--lp-black))",
-              letterSpacing: "-0.01em",
-            }}
-          >
-            COMO FUNCIONA O ACESSO:
-          </h2>
-          <p
-            className="mt-2 text-[15px] md:text-[18px]"
-            style={{
-              fontFamily: "Montserrat, Inter, Lato, system-ui, sans-serif",
-              fontWeight: 700,
-              color: "hsl(var(--lp-black))",
-            }}
-          >
-            PASSO A PASSO
+    <section className="w-full bg-white px-5 py-12 sm:py-16">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-8 text-center sm:mb-12">
+          <p className="text-xs font-black uppercase tracking-[0.12em] text-[hsl(var(--lp-teal))]">
+            Passo a passo
           </p>
+          <h2 className="mt-2 text-[26px] font-black leading-[1.1] tracking-[-0.03em] text-[hsl(var(--lp-ink))] sm:text-[38px]">
+            Como funciona o acesso
+          </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
-          {steps.map((step, index) => (
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          {steps.map((step) => (
             <div
-              key={index}
-              className="flex flex-col items-center text-center p-6 md:p-7 rounded-2xl"
-              style={{
-                backgroundColor: "#f5f2ec",
-                border: "1px solid rgba(0,0,0,0.06)",
-              }}
+              key={step.number}
+              className="flex flex-col items-center rounded-2xl border border-[#d8e2df] bg-[#f7f4ed] p-6 text-center shadow-[0_6px_20px_rgba(16,42,58,0.05)] sm:p-7"
             >
               <img
                 src={step.icon}
                 alt={step.number}
-                className="w-[72px] h-[72px] md:w-[80px] md:h-[80px] object-contain mb-4"
+                width={80}
+                height={80}
+                loading="lazy"
+                className="mb-4 h-[72px] w-[72px] object-contain sm:h-[80px] sm:w-[80px]"
               />
-              <h3
-                className="text-[16px] md:text-[18px] mb-2"
-                style={{
-                  fontFamily: "Montserrat, Inter, Lato, system-ui, sans-serif",
-                  fontWeight: 800,
-                  color: "hsl(var(--lp-black))",
-                }}
-              >
+              <h3 className="mb-2 text-[17px] font-black text-[hsl(var(--lp-ink))] sm:text-[19px]">
                 {step.number}
               </h3>
-              {step.description && (
-                <p
-                  className="text-[16px] md:text-[19px] leading-relaxed"
-                  style={{
-                    fontFamily: "Montserrat, Inter, Lato, system-ui, sans-serif",
-                    fontWeight: 500,
-                    color: "hsl(var(--lp-black))",
-                  }}
-                >
-                  {step.description}
-                </p>
-              )}
+              <p className="text-[15px] font-medium leading-relaxed text-[hsl(var(--lp-ink))] sm:text-[16px]">
+                {step.description}
+              </p>
               {step.extra && (
-                <p
-                  className="mt-2 text-[16px] md:text-[19px] leading-relaxed"
-                  style={{
-                    fontFamily: "Montserrat, Inter, Lato, system-ui, sans-serif",
-                    fontWeight: 500,
-                    color: "hsl(var(--lp-black))",
-                  }}
-                >
+                <p className="mt-2 text-[14px] font-medium leading-relaxed text-[hsl(var(--lp-ink-muted))] sm:text-[15px]">
                   {step.extra}
                 </p>
               )}
               {step.bullets && (
-                <ul className="mt-4 w-full max-w-[240px] mx-auto space-y-2 text-left">
-                  {step.bullets.map((b, i) => (
+                <ul className="mx-auto mt-4 w-full max-w-[260px] space-y-2 text-left">
+                  {step.bullets.map((bullet) => (
                     <li
-                      key={i}
-                      className="flex items-start gap-2 text-[16px] md:text-[19px]"
-                      style={{
-                        fontFamily: "Montserrat, Inter, Lato, system-ui, sans-serif",
-                        fontWeight: 500,
-                        color: "hsl(var(--lp-black))",
-                      }}
+                      key={bullet}
+                      className="flex items-start gap-2 text-[14px] font-semibold text-[hsl(var(--lp-ink))] sm:text-[15px]"
                     >
                       <Check
-                        className="w-[16px] h-[16px] mt-[3px] shrink-0"
-                        style={{ color: "#16a34a" }}
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[hsl(var(--lp-check))]"
                         strokeWidth={3}
+                        aria-hidden="true"
                       />
-                      <span>{b}</span>
+                      <span>{bullet}</span>
                     </li>
                   ))}
                 </ul>
@@ -144,18 +100,10 @@ const HowToAccessSection = () => {
           ))}
         </div>
 
-        <div className="flex justify-center mt-[36px] md:mt-[48px]">
-          <button
-            onClick={() => document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' })}
-            className="inline-flex items-center justify-center px-8 md:px-12 py-4 md:py-5 rounded-full text-[18px] md:text-[22px] font-bold transition-transform duration-200 hover:scale-[1.03] cursor-pointer"
-            style={{
-              fontFamily: "Montserrat, Inter, Lato, system-ui, sans-serif",
-              backgroundColor: "hsl(var(--lp-lime))",
-              color: "hsl(var(--lp-black))",
-              boxShadow: "0 8px 0 hsl(var(--lp-lime-shadow)), 0 0 32px hsl(var(--lp-lime) / 0.45)",
-            }}
-          >
-            QUERO ESCOLHER MEU PLANO
+        <div className="mt-9 flex justify-center">
+          <button type="button" onClick={scrollToOffer} className="lp-cta-btn w-full sm:w-auto">
+            <span>QUERO APROVEITAR</span>
+            <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
           </button>
         </div>
       </div>

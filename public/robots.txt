@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://renavenapratica.lovable.app/sitemap.xml
+Sitemap: https://renavenapratica2.vercel.app/sitemap.xml

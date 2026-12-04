@@ -10,12 +10,12 @@ export default {
       center: true,
       padding: "1.5rem",
       screens: {
-        "2xl": "800px",
+        "2xl": "1140px",
       },
     },
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ["Montserrat", "Inter", "system-ui", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -55,15 +55,6 @@ export default {
           DEFAULT: "hsl(var(--success))",
           foreground: "hsl(var(--success-foreground))",
         },
-        carnaval: {
-          pink: "hsl(var(--carnaval-pink))",
-          "pink-dark": "hsl(var(--carnaval-pink-dark))",
-          magenta: "hsl(var(--carnaval-magenta))",
-          purple: "hsl(var(--carnaval-purple))",
-          orange: "hsl(var(--carnaval-orange))",
-          yellow: "hsl(var(--carnaval-yellow))",
-          cyan: "hsl(var(--carnaval-cyan))",
-        },
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -79,15 +70,10 @@ export default {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
-        slide: {
-          "0%": { transform: "translateX(0)" },
-          "100%": { transform: "translateX(-50%)" },
-        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        slide: "slide 25s linear infinite",
       },
     },
   },

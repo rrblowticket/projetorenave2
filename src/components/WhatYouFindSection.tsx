@@ -1,4 +1,4 @@
-import checkMark from "@/assets/check-mark.svg";
+import { Check } from "lucide-react";
 import ImagePlaceholder from "./ImagePlaceholder";
 import contentImage from "@/assets/07_Imagem_Conteudo.webp.asset.json";
 
@@ -27,67 +27,47 @@ const items = [
 
 const WhatYouFindSection = () => {
   return (
-    <section
-      className="py-[40px] md:py-[70px] px-5 md:px-[60px]"
-      style={{ backgroundColor: "hsl(var(--lp-green-pale))" }}
-    >
-      <div className="w-full max-w-6xl mx-auto">
-        <div className="text-center mb-[30px] md:mb-[50px]">
-          <h2
-            className="text-[26px] md:text-[38px] leading-tight"
-            style={{
-              fontFamily: "Montserrat, Inter, Lato, system-ui, sans-serif",
-              fontWeight: 700,
-              color: "hsl(var(--lp-white))",
-            }}
-          >
+    <section className="bg-white px-5 py-12 sm:py-16">
+      <div className="mx-auto max-w-6xl">
+        <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-12">
+          <p className="text-xs font-black uppercase tracking-[0.12em] text-[hsl(var(--lp-teal))]">
+            Prova do conteúdo
+          </p>
+          <h2 className="mt-2 text-[26px] font-black leading-[1.12] tracking-[-0.03em] text-[hsl(var(--lp-ink))] sm:text-[38px]">
             O que você encontra no RENAVE na Prática
           </h2>
+          <p className="mt-3 text-[15px] leading-[1.6] text-[hsl(var(--lp-ink-muted))] sm:text-[17px]">
+            Você não compra uma promessa vaga — o material foi organizado por situações reais da
+            rotina da loja.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 items-center">
-          <div className="w-full">
-            <ImagePlaceholder src={contentImage.url} label="Imagem ilustrativa de um homem segurando o manual RENAVE na Prática" className="w-full aspect-[3/4]" />
+        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-[0.85fr_1.15fr] md:gap-12">
+          <div className="mx-auto w-full max-w-[380px]">
+            <ImagePlaceholder
+              src={contentImage.url}
+              label="Exemplo ilustrativo do manual RENAVE na Prática"
+              loading="lazy"
+              width={1086}
+              height={1448}
+              className="mx-auto aspect-[3/4] w-full max-w-[380px]"
+            />
           </div>
 
-          <div className="flex flex-col gap-4 md:gap-5">
-            {items.map((item, i) => (
+          <div className="flex flex-col gap-4">
+            {items.map((item) => (
               <div
-                key={i}
-                className="flex items-start gap-4 rounded-[16px] p-5 md:p-6"
-                style={{
-                  backgroundColor: "hsl(var(--lp-white))",
-                  boxShadow: "0 4px 20px hsl(var(--lp-dark) / 0.08)",
-                  border: "1px solid hsl(var(--lp-dark) / 0.06)",
-                }}
+                key={item.title}
+                className="flex items-start gap-4 rounded-2xl border border-[#d8e2df] bg-[#f7f4ed] p-5 shadow-[0_6px_20px_rgba(16,42,58,0.05)] sm:p-6"
               >
-                <img
-                  src={checkMark}
-                  alt=""
-                  aria-hidden="true"
-                  className="w-[32px] h-[32px] md:w-[36px] md:h-[36px] flex-shrink-0 mt-0.5"
-                />
+                <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0b766d] text-white">
+                  <Check className="h-4 w-4" strokeWidth={3} aria-hidden="true" />
+                </div>
                 <div>
-                  <h3
-                    className="text-[16px] md:text-[18px] mb-1.5"
-                    style={{
-                      fontFamily:
-                        "Montserrat, Inter, Lato, system-ui, sans-serif",
-                      fontWeight: 700,
-                      color: "hsl(var(--lp-dark))",
-                    }}
-                  >
+                  <h3 className="text-[17px] font-extrabold text-[hsl(var(--lp-ink))] sm:text-[19px]">
                     {item.title}
                   </h3>
-                  <p
-                    className="text-[15px] md:text-[19px] leading-[1.5]"
-                    style={{
-                      fontFamily:
-                        "Montserrat, Inter, Lato, system-ui, sans-serif",
-                      fontWeight: 500,
-                      color: "hsl(var(--lp-dark) / 0.75)",
-                    }}
-                  >
+                  <p className="mt-1.5 text-[14px] leading-[1.6] text-[hsl(var(--lp-ink-muted))] sm:text-[15px]">
                     {item.description}
                   </p>
                 </div>

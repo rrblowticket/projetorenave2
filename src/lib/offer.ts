@@ -2,3 +2,39 @@ export const bonusesIncludedByPlan = {
   basic: false,
   complete: true,
 } as const;
+
+/**
+ * ============================================================================
+ * LINKS DE CHECKOUT — INSIRA SEUS LINKS REAIS AQUI ANTES DE PUBLICAR
+ * ============================================================================
+ * Substitua cada placeholder abaixo pela URL real do seu checkout.
+ * Enquanto permanecer com "#", o botão permanece na página sem abrir aba quebrada.
+ */
+export const CHECKOUT_LINKS = {
+  // Botão "SIM, QUERO SOMENTE O BÁSICO POR R$ 17,90" (dentro do Popup 1 de Upsell)
+  basic: "#INSIRA_LINK_CHECKOUT_PLANO_BASICO_17_90",
+
+  // Botão do Plano Completo R$ 27,90 na seção de oferta (#oferta)
+  complete: "#INSIRA_LINK_CHECKOUT_PLANO_COMPLETO_27_90",
+
+  // Botão principal do Popup 1 (Upsell no clique do Básico -> Completo por R$ 21,99)
+  upsellComplete: "#INSIRA_LINK_CHECKOUT_UPSELL_COMPLETO_21_99",
+
+  // Botão principal do Popup 2 (Back Redirect / Exit Intent -> Completo por R$ 19,90)
+  exitComplete: "#INSIRA_LINK_CHECKOUT_EXIT_COMPLETO_19_90",
+} as const;
+
+export const OFFER_PRICES = {
+  basicOriginal: "R$ 39,90",
+  basicCurrent: "R$ 17,90",
+  basicInstallments: "À vista ou 2x de R$ 9,42 no cartão. Total parcelado: R$ 18,84.",
+  completeOriginal: "R$ 59,90",
+  completeCurrent: "R$ 27,90",
+  completeInstallments: "À vista ou 3x de R$ 9,96 no cartão. Total parcelado: R$ 29,88.",
+  upsellComplete: "R$ 21,99",
+  exitComplete: "R$ 19,90",
+} as const;
+
+export function isExternalCheckoutUrl(url: string): boolean {
+  return /^https?:\/\//i.test(url.trim());
+}

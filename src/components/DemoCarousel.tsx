@@ -28,34 +28,58 @@ const pages = [
 const DemoCarousel = () => {
   const [emblaRef] = useEmblaCarousel(
     { loop: true, align: "start", watchDrag: true, containScroll: false },
-    [AutoScroll({ speed: 2.5, startDelay: 0, stopOnInteraction: false, stopOnMouseEnter: false, stopOnFocusIn: false })]
+    [
+      AutoScroll({
+        speed: 1.5,
+        startDelay: 0,
+        stopOnInteraction: false,
+        stopOnMouseEnter: true,
+        stopOnFocusIn: false,
+      }),
+    ]
   );
 
   return (
     <section
-      className="py-[50px] md:py-[90px] px-0 overflow-hidden"
-      style={{ backgroundColor: "hsl(var(--lp-white))" }}
+      id="demo-carousel"
+      className="overflow-hidden bg-[hsl(var(--lp-ivory))] py-12 sm:py-16"
     >
-      <div className="text-center mb-[24px] md:mb-[44px] px-5 max-w-3xl mx-auto">
-        <h2
-          className="text-[26px] md:text-[40px] leading-[1.15] mb-4"
-          style={{
-            fontFamily: "Montserrat, Inter, Lato, system-ui, sans-serif",
-            fontWeight: 800,
-            color: "hsl(var(--lp-black))",
-          }}
-        >
+      <div className="mx-auto mb-8 max-w-3xl px-5 text-center sm:mb-10">
+        <p className="text-xs font-black uppercase tracking-[0.12em] text-[hsl(var(--lp-teal))]">
+          Veja por dentro do material
+        </p>
+        <h2 className="mt-2 text-[26px] font-black leading-[1.12] tracking-[-0.03em] text-[hsl(var(--lp-ink))] sm:text-[38px]">
           Entenda a situação, reconheça os envolvidos e saiba o que conferir
         </h2>
+        <p className="mt-3 text-[14px] leading-[1.6] text-[hsl(var(--lp-ink-muted))] sm:text-[16px]">
+          Deslize ou arraste para ver páginas reais do manual — casos comentados, fluxos visuais e
+          quadros de conferência.
+        </p>
       </div>
 
-
       <div className="relative">
-        <div className="overflow-hidden touch-pan-y" ref={emblaRef} aria-label="Páginas do manual" aria-roledescription="carrossel">
+        <div
+          className="cursor-grab overflow-hidden touch-pan-y active:cursor-grabbing"
+          ref={emblaRef}
+          aria-label="Páginas do manual"
+          aria-roledescription="carrossel"
+        >
           <div className="flex items-center">
             {pages.map((page, index) => (
-              <div key={page.asset.asset_id} aria-label={`${index + 1} de ${pages.length}`} aria-roledescription="slide" className="flex-[1_0_95%] sm:flex-[1_0_70%] md:flex-[1_0_55%] lg:flex-[1_0_40%] min-w-0 px-4">
-                <ImagePlaceholder src={page.asset.url} label={page.title} className="w-full h-auto" />
+              <div
+                key={page.asset.asset_id}
+                aria-label={`${index + 1} de ${pages.length}`}
+                aria-roledescription="slide"
+                className="min-w-0 flex-[0_0_76%] px-2.5 sm:flex-[0_0_48%] sm:px-3 md:flex-[0_0_36%] lg:flex-[0_0_26%]"
+              >
+                <ImagePlaceholder
+                  src={page.asset.url}
+                  label={page.title}
+                  loading="eager"
+                  width={707}
+                  height={1000}
+                  className="h-auto w-full rounded-xl border border-[#d8e2df] shadow-[0_10px_28px_rgba(16,42,58,0.12)]"
+                />
               </div>
             ))}
           </div>
