@@ -12,13 +12,13 @@ export const bonusesIncludedByPlan = {
  */
 export const CHECKOUT_LINKS = {
   // Botão "SIM, QUERO SOMENTE O BÁSICO POR R$ 17,90" (dentro do Popup 1 de Upsell)
-  basic: "#INSIRA_LINK_CHECKOUT_PLANO_BASICO_17_90",
+  basic: "https://pay.hotmart.com/F108803262G?off=u6hqzbz0&checkoutMode=10",
 
   // Botão do Plano Completo R$ 27,90 na seção de oferta (#oferta)
-  complete: "#INSIRA_LINK_CHECKOUT_PLANO_COMPLETO_27_90",
+  complete: "https://pay.hotmart.com/F108803262G?off=p5qknj4k&checkoutMode=10",
 
   // Botão principal do Popup 1 (Upsell no clique do Básico -> Completo por R$ 21,99)
-  upsellComplete: "#INSIRA_LINK_CHECKOUT_UPSELL_COMPLETO_21_99",
+  upsellComplete: "https://pay.hotmart.com/F108803262G?off=wzy40hog&checkoutMode=10",
 
   // Botão principal do Popup 2 (Back Redirect / Exit Intent -> Completo por R$ 19,90)
   exitComplete: "#INSIRA_LINK_CHECKOUT_EXIT_COMPLETO_19_90",
