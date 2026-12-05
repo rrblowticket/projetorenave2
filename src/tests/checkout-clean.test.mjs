@@ -13,7 +13,7 @@ const pricingSource = readFileSync(
   "utf8"
 );
 
-test("Checkout links map exact Hotmart URLs for 17,90 / 21,99 / 27,90 and placeholder for 19,90 without UTM tracking", () => {
+test("Checkout links map exact Hotmart URLs for 17,90 / 21,99 / 27,90 / 19,90 without UTM tracking", () => {
   expect(Object.keys(CHECKOUT_LINKS).sort()).toEqual([
     "basic",
     "complete",
@@ -30,12 +30,14 @@ test("Checkout links map exact Hotmart URLs for 17,90 / 21,99 / 27,90 and placeh
   expect(CHECKOUT_LINKS.upsellComplete).toBe(
     "https://pay.hotmart.com/F108803262G?off=wzy40hog&checkoutMode=10"
   );
-  expect(CHECKOUT_LINKS.exitComplete).toBe("#INSIRA_LINK_CHECKOUT_EXIT_COMPLETO_19_90");
+  expect(CHECKOUT_LINKS.exitComplete).toBe(
+    "https://pay.hotmart.com/F108803262G?off=95z3w96w&checkoutMode=10"
+  );
 
   expect(isExternalCheckoutUrl(CHECKOUT_LINKS.basic)).toBe(true);
   expect(isExternalCheckoutUrl(CHECKOUT_LINKS.complete)).toBe(true);
   expect(isExternalCheckoutUrl(CHECKOUT_LINKS.upsellComplete)).toBe(true);
-  expect(isExternalCheckoutUrl(CHECKOUT_LINKS.exitComplete)).toBe(false);
+  expect(isExternalCheckoutUrl(CHECKOUT_LINKS.exitComplete)).toBe(true);
 
   for (const url of Object.values(CHECKOUT_LINKS)) {
     expect(url.toLowerCase()).not.toContain("utm_");

@@ -21,7 +21,7 @@ export const CHECKOUT_LINKS = {
   upsellComplete: "https://pay.hotmart.com/F108803262G?off=wzy40hog&checkoutMode=10",
 
   // Botão principal do Popup 2 (Back Redirect / Exit Intent -> Completo por R$ 19,90)
-  exitComplete: "#INSIRA_LINK_CHECKOUT_EXIT_COMPLETO_19_90",
+  exitComplete: "https://pay.hotmart.com/F108803262G?off=95z3w96w&checkoutMode=10",
 } as const;
 
 export const OFFER_PRICES = {
