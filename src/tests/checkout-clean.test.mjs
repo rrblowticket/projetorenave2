@@ -51,8 +51,12 @@ test("Offer prices match confirmed promotional values", () => {
   expect(OFFER_PRICES.exitComplete).toBe("R$ 19,90");
 });
 
-test("index.html contains zero pixel or UTM tracking scripts", () => {
-  expect(html).not.toMatch(/utm-script|pixel\.js|utmify|rrbfyutm/i);
+test("index.html includes authorized pixel and UTM scripts and excludes legacy tracking", () => {
+  expect(html).toContain('src="https://rrbfyutm.vercel.app/api/utm-script.js"');
+  expect(html).toContain(
+    'src="https://rrbfyutm.vercel.app/api/pixel.js?id=c8215ca6-9699-460a-a043-6699f58a4ad0"'
+  );
+  expect(html).not.toMatch(/utmify|fec7629e-53c3-421c-8f57-0f8fff9694e7/i);
 });
 
 test("PricingSection obeys bonusesIncludedByPlan and uses distinct mockups per plan", () => {
