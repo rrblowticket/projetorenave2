@@ -54,9 +54,11 @@ test("Offer prices match confirmed promotional values", () => {
 test("index.html includes authorized pixel and UTM scripts and excludes legacy tracking", () => {
   expect(html).toContain('src="https://rrbfyutm.vercel.app/api/utm-script.js"');
   expect(html).toContain(
-    'src="https://rrbfyutm.vercel.app/api/pixel.js?id=c8215ca6-9699-460a-a043-6699f58a4ad0"'
+    'src="https://rrbfyutm.vercel.app/api/pixel.js?id=64b0f992-cf97-4583-ba8e-5ab6c34366bf"'
   );
-  expect(html).not.toMatch(/utmify|fec7629e-53c3-421c-8f57-0f8fff9694e7/i);
+  expect(html).not.toMatch(
+    /utmify|fec7629e-53c3-421c-8f57-0f8fff9694e7|c8215ca6-9699-460a-a043-6699f58a4ad0/i
+  );
 });
 
 test("PricingSection obeys bonusesIncludedByPlan and uses distinct mockups per plan", () => {
