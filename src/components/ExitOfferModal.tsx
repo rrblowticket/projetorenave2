@@ -175,14 +175,17 @@ const ExitOfferModal = ({ open, blocked, onOpen, onClose }: ExitOfferModalProps)
 
         <div className="mt-5 rounded-2xl border-2 border-[#a8e820] bg-[#edfbd6] p-5 text-center sm:p-6">
           <p className="text-[11px] font-black uppercase tracking-[0.08em] text-[#2e5210] sm:text-[12px]">
-            Super promoção • Economize R$ 8,00
+            Super promoção • Economize R$ 30,00
           </p>
 
           <p className="mt-1.5 text-[14px] font-bold text-[hsl(var(--lp-danger))] line-through">
-            De {OFFER_PRICES.completeCurrent} por
+            De {OFFER_PRICES.exitOriginal} por
           </p>
 
-          <div className="mt-0.5 text-[40px] font-black leading-none text-[#102a3a] sm:text-[46px]">
+          <p className="mx-auto mt-2 w-fit animate-pulse rounded-full bg-[hsl(var(--lp-danger))] px-3 py-1 text-[13px] font-black uppercase tracking-wide text-white">
+            {OFFER_PRICES.exitDiscount}
+          </p>
+          <div className="mt-2 text-[40px] font-black leading-none text-[#102a3a] sm:text-[46px]">
             {OFFER_PRICES.exitComplete}
           </div>
 

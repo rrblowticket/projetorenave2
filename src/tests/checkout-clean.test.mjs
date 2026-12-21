@@ -13,7 +13,7 @@ const pricingSource = readFileSync(
   "utf8"
 );
 
-test("Checkout links map exact Hotmart URLs for 17,90 / 21,99 / 27,90 / 19,90 without UTM tracking", () => {
+test("Checkout links map exact Hotmart URLs for 27,90 / 47,90 / 67,90 / 37,90 without UTM tracking", () => {
   expect(Object.keys(CHECKOUT_LINKS).sort()).toEqual([
     "basic",
     "complete",
@@ -22,16 +22,16 @@ test("Checkout links map exact Hotmart URLs for 17,90 / 21,99 / 27,90 / 19,90 wi
   ]);
 
   expect(CHECKOUT_LINKS.basic).toBe(
-    "https://pay.hotmart.com/F108803262G?off=u6hqzbz0&checkoutMode=10"
+    "https://pay.hotmart.com/S108526083Y?off=5x2viw2u"
   );
   expect(CHECKOUT_LINKS.complete).toBe(
-    "https://pay.hotmart.com/F108803262G?off=p5qknj4k&checkoutMode=10"
+    "https://pay.hotmart.com/S108526083Y?off=s8bkfw2d"
   );
   expect(CHECKOUT_LINKS.upsellComplete).toBe(
-    "https://pay.hotmart.com/F108803262G?off=wzy40hog&checkoutMode=10"
+    "https://pay.hotmart.com/S108526083Y?off=jtaaofwy"
   );
   expect(CHECKOUT_LINKS.exitComplete).toBe(
-    "https://pay.hotmart.com/F108803262G?off=95z3w96w&checkoutMode=10"
+    "https://pay.hotmart.com/S108526083Y?off=mdnigxbl"
   );
 
   expect(isExternalCheckoutUrl(CHECKOUT_LINKS.basic)).toBe(true);
@@ -45,10 +45,10 @@ test("Checkout links map exact Hotmart URLs for 17,90 / 21,99 / 27,90 / 19,90 wi
 });
 
 test("Offer prices match confirmed promotional values", () => {
-  expect(OFFER_PRICES.basicCurrent).toBe("R$ 17,90");
-  expect(OFFER_PRICES.upsellComplete).toBe("R$ 21,99");
-  expect(OFFER_PRICES.completeCurrent).toBe("R$ 27,90");
-  expect(OFFER_PRICES.exitComplete).toBe("R$ 19,90");
+  expect(OFFER_PRICES.basicCurrent).toBe("R$ 27,90");
+  expect(OFFER_PRICES.upsellComplete).toBe("R$ 47,90");
+  expect(OFFER_PRICES.completeCurrent).toBe("R$ 67,90");
+  expect(OFFER_PRICES.exitComplete).toBe("R$ 37,90");
 });
 
 test("index.html includes authorized pixel and UTM scripts and excludes legacy tracking", () => {

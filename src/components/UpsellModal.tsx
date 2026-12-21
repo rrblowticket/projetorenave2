@@ -78,7 +78,13 @@ const UpsellModal = ({ open, onClose }: UpsellModalProps) => {
             Melhor custo-benefício
           </p>
 
-          <div className="mt-1.5 text-[38px] font-black leading-none text-[#102a3a] sm:text-[44px]">
+          <p className="mt-2 text-[14px] font-bold text-[hsl(var(--lp-danger))] line-through">
+            De {OFFER_PRICES.upsellOriginal} por
+          </p>
+          <p className="mx-auto mt-2 w-fit animate-pulse rounded-full bg-[hsl(var(--lp-danger))] px-3 py-1 text-[13px] font-black uppercase tracking-wide text-white">
+            {OFFER_PRICES.upsellDiscount}
+          </p>
+          <div className="mt-2 text-[38px] font-black leading-none text-[#102a3a] sm:text-[44px]">
             {OFFER_PRICES.upsellComplete}
           </div>
 

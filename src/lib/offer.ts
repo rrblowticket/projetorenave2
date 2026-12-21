@@ -11,28 +11,34 @@ export const bonusesIncludedByPlan = {
  * Enquanto permanecer com "#", o botão permanece na página sem abrir aba quebrada.
  */
 export const CHECKOUT_LINKS = {
-  // Botão "SIM, QUERO SOMENTE O BÁSICO POR R$ 17,90" (dentro do Popup 1 de Upsell)
-  basic: "https://pay.hotmart.com/F108803262G?off=u6hqzbz0&checkoutMode=10",
+  // Botão "SIM, QUERO SOMENTE O BÁSICO POR R$ 27,90" (dentro do Popup 1 de Upsell)
+  basic: "https://pay.hotmart.com/S108526083Y?off=5x2viw2u",
 
-  // Botão do Plano Completo R$ 27,90 na seção de oferta (#oferta)
-  complete: "https://pay.hotmart.com/F108803262G?off=p5qknj4k&checkoutMode=10",
+  // Botão do Plano Completo R$ 67,90 na seção de oferta (#oferta)
+  complete: "https://pay.hotmart.com/S108526083Y?off=s8bkfw2d",
 
-  // Botão principal do Popup 1 (Upsell no clique do Básico -> Completo por R$ 21,99)
-  upsellComplete: "https://pay.hotmart.com/F108803262G?off=wzy40hog&checkoutMode=10",
+  // Botão principal do Popup 1 (Upsell no clique do Básico -> Completo por R$ 47,90)
+  upsellComplete: "https://pay.hotmart.com/S108526083Y?off=jtaaofwy",
 
-  // Botão principal do Popup 2 (Back Redirect / Exit Intent -> Completo por R$ 19,90)
-  exitComplete: "https://pay.hotmart.com/F108803262G?off=95z3w96w&checkoutMode=10",
+  // Botão principal do Popup 2 (Back Redirect / Exit Intent -> Completo por R$ 37,90)
+  exitComplete: "https://pay.hotmart.com/S108526083Y?off=mdnigxbl",
 } as const;
 
 export const OFFER_PRICES = {
-  basicOriginal: "R$ 39,90",
-  basicCurrent: "R$ 17,90",
-  basicInstallments: "À vista ou 2x de R$ 9,42 no cartão. Total parcelado: R$ 18,84.",
-  completeOriginal: "R$ 59,90",
-  completeCurrent: "R$ 27,90",
-  completeInstallments: "À vista ou 3x de R$ 9,96 no cartão. Total parcelado: R$ 29,88.",
-  upsellComplete: "R$ 21,99",
-  exitComplete: "R$ 19,90",
+  basicOriginal: "R$ 41,90",
+  basicDiscount: "33% de desconto",
+  basicCurrent: "R$ 27,90",
+  basicInstallments: "À vista ou parcelado no cartão.",
+  completeOriginal: "R$ 97,90",
+  completeDiscount: "31% de desconto",
+  completeCurrent: "R$ 67,90",
+  completeInstallments: "À vista ou parcelado no cartão.",
+  upsellComplete: "R$ 47,90",
+  upsellOriginal: "R$ 71,90",
+  upsellDiscount: "33% de desconto",
+  exitComplete: "R$ 37,90",
+  exitOriginal: "R$ 56,90",
+  exitDiscount: "33% de desconto",
 } as const;
 
 export function isExternalCheckoutUrl(url: string): boolean {

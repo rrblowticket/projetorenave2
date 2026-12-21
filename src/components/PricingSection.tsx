@@ -126,6 +126,9 @@ const PricingSection = ({ onSelectBasic }: PricingSectionProps) => {
               <p className="text-[16px] font-bold text-[hsl(var(--lp-danger))] line-through sm:text-[18px]">
                 De {OFFER_PRICES.basicOriginal}
               </p>
+              <p className="mx-auto mt-2 w-fit animate-pulse rounded-full bg-[hsl(var(--lp-danger))] px-3 py-1 text-[13px] font-black uppercase tracking-wide text-white">
+                {OFFER_PRICES.basicDiscount}
+              </p>
               <div className="mt-1 text-[42px] font-black leading-none text-[#102a3a] sm:text-[48px]">
                 {OFFER_PRICES.basicCurrent}
               </div>
@@ -208,6 +211,9 @@ const PricingSection = ({ onSelectBasic }: PricingSectionProps) => {
             <div className="mt-auto border-t border-white/15 pt-5 text-center">
               <p className="text-[16px] font-bold text-[#ff7b7b] line-through sm:text-[18px]">
                 De {OFFER_PRICES.completeOriginal}
+              </p>
+              <p className="mx-auto mt-2 w-fit animate-pulse rounded-full bg-[#ff7b7b] px-3 py-1 text-[13px] font-black uppercase tracking-wide text-[#102a3a]">
+                {OFFER_PRICES.completeDiscount}
               </p>
               <div className="mt-1 text-[44px] font-black leading-none text-[#dff56d] sm:text-[52px]">
                 {OFFER_PRICES.completeCurrent}
