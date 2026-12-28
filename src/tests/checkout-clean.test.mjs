@@ -22,16 +22,16 @@ test("Checkout links map exact Hotmart URLs for 27,90 / 47,90 / 67,90 / 37,90 wi
   ]);
 
   expect(CHECKOUT_LINKS.basic).toBe(
-    "https://pay.hotmart.com/S108526083Y?off=5x2viw2u"
+    "https://pay.hotmart.com/S108526083Y?off=5x2viw2u&checkoutMode=10"
   );
   expect(CHECKOUT_LINKS.complete).toBe(
-    "https://pay.hotmart.com/S108526083Y?off=s8bkfw2d"
+    "https://pay.hotmart.com/S108526083Y?off=s8bkfw2d&checkoutMode=10"
   );
   expect(CHECKOUT_LINKS.upsellComplete).toBe(
-    "https://pay.hotmart.com/S108526083Y?off=jtaaofwy"
+    "https://pay.hotmart.com/S108526083Y?off=jtaaofwy&checkoutMode=10"
   );
   expect(CHECKOUT_LINKS.exitComplete).toBe(
-    "https://pay.hotmart.com/S108526083Y?off=mdnigxbl"
+    "https://pay.hotmart.com/S108526083Y?off=mdnigxbl&checkoutMode=10"
   );
 
   expect(isExternalCheckoutUrl(CHECKOUT_LINKS.basic)).toBe(true);
@@ -51,14 +51,12 @@ test("Offer prices match confirmed promotional values", () => {
   expect(OFFER_PRICES.exitComplete).toBe("R$ 37,90");
 });
 
-test("index.html includes authorized pixel and UTM scripts and excludes legacy tracking", () => {
-  expect(html).toContain('src="https://rrbfyutm.vercel.app/api/utm-script.js"');
-  expect(html).toContain(
-    'src="https://rrbfyutm.vercel.app/api/pixel.js?id=64b0f992-cf97-4583-ba8e-5ab6c34366bf"'
-  );
-  expect(html).not.toMatch(
-    /utmify|fec7629e-53c3-421c-8f57-0f8fff9694e7|c8215ca6-9699-460a-a043-6699f58a4ad0/i
-  );
+test("index.html loads the approved UTMify pixel and UTM script exactly once", () => {
+  expect(html).toContain('window.pixelId = "6afe52f4a3e55ba41f82c1ea"');
+  expect(html.split('src="https://cdn.utmify.com.br/scripts/pixel/pixel.js"').length - 1).toBe(1);
+  expect(html.split('src="https://cdn.utmify.com.br/scripts/utms/latest.js"').length - 1).toBe(1);
+  expect(html).toContain("data-utmify-prevent-subids");
+  expect(html).not.toMatch(/rrbfyutm\.vercel\.app|64b0f992-cf97-4583-ba8e-5ab6c34366bf/i);
 });
 
 test("PricingSection obeys bonusesIncludedByPlan and uses distinct mockups per plan", () => {
