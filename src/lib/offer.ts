@@ -5,23 +5,23 @@ export const bonusesIncludedByPlan = {
 
 /**
  * ============================================================================
- * LINKS DE CHECKOUT — INSIRA SEUS LINKS REAIS AQUI ANTES DE PUBLICAR
+ * LINKS DE CHECKOUT — OFERTAS OFICIAIS HOTMART
  * ============================================================================
- * Substitua cada placeholder abaixo pela URL real do seu checkout.
- * Enquanto permanecer com "#", o botão permanece na página sem abrir aba quebrada.
+ * Links oficiais para os quatro fluxos de compra da página.
+ * Mantenha os identificadores de oferta e checkoutMode=10 sincronizados com a Hotmart.
  */
 export const CHECKOUT_LINKS = {
   // Botão "SIM, QUERO SOMENTE O BÁSICO POR R$ 27,90" (dentro do Popup 1 de Upsell)
-  basic: "https://pay.hotmart.com/S108526083Y?off=5x2viw2u",
+  basic: "https://pay.hotmart.com/S108526083Y?off=5x2viw2u&checkoutMode=10",
 
   // Botão do Plano Completo R$ 67,90 na seção de oferta (#oferta)
-  complete: "https://pay.hotmart.com/S108526083Y?off=s8bkfw2d",
+  complete: "https://pay.hotmart.com/S108526083Y?off=s8bkfw2d&checkoutMode=10",
 
   // Botão principal do Popup 1 (Upsell no clique do Básico -> Completo por R$ 47,90)
-  upsellComplete: "https://pay.hotmart.com/S108526083Y?off=jtaaofwy",
+  upsellComplete: "https://pay.hotmart.com/S108526083Y?off=jtaaofwy&checkoutMode=10",
 
   // Botão principal do Popup 2 (Back Redirect / Exit Intent -> Completo por R$ 37,90)
-  exitComplete: "https://pay.hotmart.com/S108526083Y?off=mdnigxbl",
+  exitComplete: "https://pay.hotmart.com/S108526083Y?off=mdnigxbl&checkoutMode=10",
 } as const;
 
 export const OFFER_PRICES = {
